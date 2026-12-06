@@ -1,0 +1,44 @@
+{
+  "title": "MCP Server Health Checker input",
+  "type": "object",
+  "schemaVersion": 1,
+  "description": "Batch mode input. In Standby/MCP mode, call the check_mcp_server tool instead.",
+  "properties": {
+    "urls": {
+      "title": "MCP server URLs",
+      "type": "array",
+      "description": "Public MCP endpoint URLs (HTTP / Streamable HTTP), e.g. https://mcp.example.com/mcp. Private, loopback and cloud-metadata hosts are rejected (SSRF guard). Max 200 per run.",
+      "editor": "stringList",
+      "prefill": ["https://mcp.deepwiki.com/mcp"],
+      "default": []
+    },
+    "includeResources": {
+      "title": "Also check resources/list",
+      "type": "boolean",
+      "description": "Additionally call resources/list and report the resource count.",
+      "default": false
+    },
+    "includePrompts": {
+      "title": "Also check prompts/list",
+      "type": "boolean",
+      "description": "Additionally call prompts/list and report the prompt count.",
+      "default": false
+    },
+    "bearerToken": {
+      "title": "Bearer token (optional)",
+      "type": "string",
+      "description": "Only for auditing YOUR OWN protected servers. Sent as 'Authorization: Bearer ...' to the requested origin only (dropped on cross-origin redirects), never stored or logged. Without it, 401/403 endpoints are reported as authRequired.",
+      "editor": "textfield",
+      "isSecret": true
+    },
+    "maxChargeUsd": {
+      "title": "Max charge (USD)",
+      "type": "number",
+      "description": "Hard budget cap for this run. No endpoint is probed once the next $0.01 charge would exceed it.",
+      "default": 1,
+      "minimum": 0,
+      "unit": "USD"
+    }
+  },
+  "required": []
+}

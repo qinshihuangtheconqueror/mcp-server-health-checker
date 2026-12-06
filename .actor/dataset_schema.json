@@ -1,0 +1,65 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "input": { "type": "string" },
+      "status": { "type": "string" },
+      "billed": { "type": "boolean" },
+      "chargedUsd": { "type": "number" },
+      "message": { "type": ["string", "null"] },
+      "url": { "type": "string" },
+      "finalUrl": { "type": "string" },
+      "checkedAt": { "type": "string" },
+      "healthScore": { "type": "number" },
+      "scoreBasis": { "type": "string" },
+      "reachable": { "type": "boolean" },
+      "authRequired": { "type": "boolean" },
+      "auth": { "type": ["object", "null"] },
+      "httpStatus": { "type": ["number", "null"] },
+      "transport": { "type": ["string", "null"] },
+      "sessionManaged": { "type": "boolean" },
+      "latencyMs": { "type": "object" },
+      "protocolVersion": { "type": ["string", "null"] },
+      "protocolVersionKnown": { "type": "boolean" },
+      "serverInfo": { "type": ["object", "null"] },
+      "capabilities": { "type": "array" },
+      "toolCount": { "type": "number" },
+      "validToolCount": { "type": "number" },
+      "invalidToolCount": { "type": "number" },
+      "toolsTruncated": { "type": "boolean" },
+      "tools": { "type": "array" },
+      "resourceCount": { "type": ["number", "null"] },
+      "promptCount": { "type": ["number", "null"] },
+      "issues": { "type": "array" },
+      "issueSummary": { "type": "object" },
+      "redirects": { "type": "array" },
+      "blockReason": { "type": ["string", "null"] },
+      "failure": { "type": ["string", "null"] }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "MCP health overview",
+      "transformation": {
+        "fields": ["url", "status", "healthScore", "authRequired", "latencyMs", "protocolVersion", "serverInfo", "toolCount", "invalidToolCount", "issues", "billed"]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "url": { "label": "MCP URL", "format": "text" },
+          "status": { "label": "Status", "format": "text" },
+          "healthScore": { "label": "Health score (0-100)", "format": "number" },
+          "authRequired": { "label": "Auth required", "format": "boolean" },
+          "latencyMs": { "label": "Latency (ms)", "format": "object" },
+          "protocolVersion": { "label": "Protocol", "format": "text" },
+          "serverInfo": { "label": "Server", "format": "object" },
+          "toolCount": { "label": "Tools", "format": "number" },
+          "invalidToolCount": { "label": "Invalid tools", "format": "number" },
+          "issues": { "label": "Issues", "format": "array" },
+          "billed": { "label": "Billed", "format": "boolean" }
+        }
+      }
+    }
+  }
+}

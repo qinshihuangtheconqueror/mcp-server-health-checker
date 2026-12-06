@@ -1,0 +1,18 @@
+{
+  "actorSpecification": 1,
+  "name": "mcp-server-health-checker",
+  "title": "MCP Server Health Checker & Schema Auditor - latency, tools, auth, score",
+  "description": "Protocol-level health check for any public MCP server URL: initialize -> tools/list, latency, protocolVersion, serverInfo, tool inputSchema validity, honest auth detection and a 0-100 MCP Health Score. MCP server + batch mode. $10 per 1,000 checks.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md",
+  "input": "./input_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "usesStandbyMode": true,
+  "webServerMcpPath": "/mcp",
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 1024
+}

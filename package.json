@@ -1,0 +1,19 @@
+{
+  "name": "mcp-server-health-checker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Apify Actor + MCP server: protocol-level health & schema auditor for MCP endpoints (initialize, tools/list, latency, auth, 0-100 health score).",
+  "license": "MIT",
+  "scripts": {
+    "start": "node --import tsx src/main.ts",
+    "check": "node --import tsx src/main.ts --json"
+  },
+  "dependencies": {
+    "apify": "^3.3.0",
+    "tsx": "^4.19.2"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
