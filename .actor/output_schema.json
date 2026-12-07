@@ -1,0 +1,13 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "MCP Server Health Check Results",
+  "description": "Deterministic JSON-RPC 2.0 MCP endpoint probe results (verdict, latency, protocolVersion, serverInfo, tool count, schema validation issues, auth status, and 0-100 health score) stored in the default dataset.",
+  "properties": {
+    "dataset": {
+      "type": "string",
+      "title": "Checked MCP Endpoints",
+      "description": "Default dataset containing one structured health report per probed MCP server URL.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}
